@@ -1,10 +1,159 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".RegistroActivity">
+    android:background="#F5F7FB"
+    android:fillViewport="true">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Crear Cuenta"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#1E293B"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Completa tus datos para comenzar"
+            android:textSize="14sp"
+            android:textColor="#64748B"
+            android:layout_marginBottom="20dp" />
+
+        <EditText
+            android:id="@+id/etNombreRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nombre completo (máx. 60)"
+            android:inputType="textPersonName|textCapWords"
+            android:maxLength="60"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:textColor="#0F172A"
+            android:textColorHint="#94A3B8"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etCorreoRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Correo electrónico (máx. 20)"
+            android:inputType="textEmailAddress"
+            android:maxLength="20"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:textColor="#0F172A"
+            android:textColorHint="#94A3B8"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etClaveRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Contraseña (6 a 15 caracteres)"
+            android:inputType="textPassword"
+            android:maxLength="15"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:textColor="#0F172A"
+            android:textColorHint="#94A3B8"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etConfirmarClave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Confirmar contraseña (6 a 15 caracteres)"
+            android:inputType="textPassword"
+            android:maxLength="15"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:textColor="#0F172A"
+            android:textColorHint="#94A3B8"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nivel de inglés"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#1E293B"
+            android:layout_marginBottom="6dp" />
+
+        <RadioGroup
+            android:id="@+id/rgNivel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="14dp">
+
+            <RadioButton
+                android:id="@+id/rbBasico"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="Básico"
+                android:textColor="#0F172A" />
+
+            <RadioButton
+                android:id="@+id/rbIntermedio"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Intermedio"
+                android:textColor="#0F172A" />
+
+            <RadioButton
+                android:id="@+id/rbAvanzado"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Avanzado"
+                android:textColor="#0F172A" />
+        </RadioGroup>
+
+        <CheckBox
+            android:id="@+id/cbTerminos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Acepto los términos y condiciones de uso"
+            android:textColor="#334155"
+            android:layout_marginBottom="18dp" />
+
+        <Button
+            android:id="@+id/btnRegistrar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Registrarme"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2563EB"
+            android:padding="12dp"
+            android:onClick="registrar"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:id="@+id/tvIrLogin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¿Ya tienes cuenta? Inicia sesión"
+            android:textAlignment="center"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#2563EB"
+            android:padding="8dp"
+            android:onClick="irALogin" />
+
+    </LinearLayout>
+</ScrollView>

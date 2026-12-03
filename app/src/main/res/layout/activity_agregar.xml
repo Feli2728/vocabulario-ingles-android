@@ -1,10 +1,127 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".AgregarActivity">
+    android:background="#F5F7FB"
+    android:fillViewport="true">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Agregar Palabra"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#0F172A"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Elige una categoría o crea una propia"
+            android:textSize="14sp"
+            android:textColor="#64748B"
+            android:layout_marginBottom="18dp" />
+
+        <EditText
+            android:id="@+id/etPalabraEn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Palabra en inglés (máx. 30)"
+            android:inputType="textCapWords"
+            android:maxLength="30"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:textColor="#0F172A"
+            android:textColorHint="#94A3B8"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etTraduccionEs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Traducción en español (máx. 40)"
+            android:inputType="textCapSentences"
+            android:maxLength="40"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:textColor="#0F172A"
+            android:textColorHint="#94A3B8"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Categoría"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#1E293B"
+            android:layout_marginBottom="6dp" />
+
+        <Spinner
+            android:id="@+id/spCategoria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etNuevaCategoria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Escribe tu nueva categoría (máx. 25)"
+            android:inputType="textCapWords"
+            android:maxLength="25"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:textColor="#0F172A"
+            android:textColorHint="#94A3B8"
+            android:visibility="gone"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etEjemploEn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ejemplo de uso en inglés (máx. 120)"
+            android:inputType="textCapSentences"
+            android:maxLength="120"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:textColor="#0F172A"
+            android:textColorHint="#94A3B8"
+            android:layout_marginBottom="20dp" />
+
+        <Button
+            android:id="@+id/btnGuardarPalabra"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guardar palabra"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2563EB"
+            android:padding="12dp"
+            android:onClick="guardarPalabra"
+            android:layout_marginBottom="10dp" />
+
+        <Button
+            android:id="@+id/btnCancelarAgregar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Volver"
+            android:textAllCaps="false"
+            android:textSize="15sp"
+            android:textColor="#334155"
+            android:backgroundTint="#E2E8F0"
+            android:padding="12dp"
+            android:onClick="cancelarAgregar" />
+
+    </LinearLayout>
+</ScrollView>

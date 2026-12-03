@@ -1,20 +1,30 @@
 package com.example.vocabularioinglesandroid
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.view.View
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 
 class DetalleActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_detalle)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+
+        val palabraEn = intent.getStringExtra("palabraEn") ?: "Sin palabra"
+        val traduccionEs = intent.getStringExtra("traduccionEs") ?: "Sin traducción"
+        val ejemploEn = intent.getStringExtra("ejemploEn") ?: "Sin ejemplo disponible."
+        val categoria = intent.getStringExtra("categoria") ?: "General"
+        val vecesPracticada = intent.getIntExtra("vecesPracticada", 0)
+
+        findViewById<TextView>(R.id.tvDetallePalabra).text = palabraEn
+        findViewById<TextView>(R.id.tvDetalleTraduccion).text = "Traducción: $traduccionEs"
+        findViewById<TextView>(R.id.tvDetalleCategoria).text = "Categoría: $categoria"
+        findViewById<TextView>(R.id.tvDetallePracticas).text = "Veces practicada: $vecesPracticada"
+        findViewById<TextView>(R.id.tvDetalleEjemplo).text = "\"$ejemploEn\""
+    }
+
+    fun volverALista(view: View) {
+        finish()
     }
 }

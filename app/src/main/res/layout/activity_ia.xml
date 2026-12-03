@@ -1,10 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".IaActivity">
+    android:background="#F5F7FB"
+    android:fillViewport="true">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Práctica IA de Inglés"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#0F172A" />
+
+            <Button
+                android:id="@+id/btnCerrarIaX"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="X"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#DC2626"
+                android:onClick="volverDesdeIa" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvConsignaIa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Redacta una oración en inglés (idealmente usando palabras como Achievement, Challenge, Reliable o Schedule):"
+            android:textSize="15sp"
+            android:textColor="#475569"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etOracionIa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Escribe tu oración en inglés (máx. 140)"
+            android:inputType="textCapSentences"
+            android:maxLength="140"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:textColor="#0F172A"
+            android:textColorHint="#94A3B8"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnEvaluarIa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Analizar con IA"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#0F766E"
+            android:padding="12dp"
+            android:onClick="evaluarOracion"
+            android:layout_marginBottom="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Retroalimentación"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#0F766E"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvResultadoIa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Escribe una oración y presiona 'Analizar con IA' para recibir sugerencias, ejemplo modelo y un mini reto."
+                android:textSize="15sp"
+                android:textColor="#1E293B" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnVolverDesdeIa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Volver a la lista"
+            android:textAllCaps="false"
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2563EB"
+            android:padding="12dp"
+            android:onClick="volverDesdeIa" />
+
+    </LinearLayout>
+</ScrollView>

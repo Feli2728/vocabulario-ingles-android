@@ -1,10 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".DetalleActivity">
+    android:background="#F5F7FB"
+    android:fillViewport="true">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="18dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/tvDetallePalabra"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Achievement"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:textColor="#0F172A"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/tvDetalleTraduccion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Traducción: Logro"
+                android:textSize="18sp"
+                android:textColor="#2563EB"
+                android:textStyle="bold"
+                android:layout_marginBottom="14dp" />
+
+            <TextView
+                android:id="@+id/tvDetalleCategoria"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Categoría: Metas"
+                android:textSize="15sp"
+                android:textColor="#334155"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/tvDetallePracticas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Veces practicada: 2"
+                android:textSize="15sp"
+                android:textColor="#334155" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="18dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ejemplo en inglés"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#64748B"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvDetalleEjemplo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Finishing the project on time was a great achievement."
+                android:textSize="16sp"
+                android:textColor="#0F172A" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnVolverLista"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Volver a la lista"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2563EB"
+            android:padding="12dp"
+            android:onClick="volverALista" />
+
+    </LinearLayout>
+</ScrollView>

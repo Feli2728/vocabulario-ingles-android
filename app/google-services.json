@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "672803703397",
+    "project_id": "vocabularioingleses2",
+    "storage_bucket": "vocabularioingleses2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:672803703397:android:8556fd4499c1f3820f948c",
+        "android_client_info": {
+          "package_name": "com.example.vocabularioinglesandroid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLzzl3MvjdR4rX-evxkKsC6DHTCcgtqmI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
