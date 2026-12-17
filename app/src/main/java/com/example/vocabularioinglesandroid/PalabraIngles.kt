@@ -1,7 +1,7 @@
 package com.example.vocabularioinglesandroid
 
 data class PalabraIngles(
-    val id: Int,
+    val id: String,
     val palabraEn: String,
     val traduccionEs: String,
     val ejemploEn: String,

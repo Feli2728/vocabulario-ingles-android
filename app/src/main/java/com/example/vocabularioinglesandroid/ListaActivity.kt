@@ -1,16 +1,15 @@
 package com.example.vocabularioinglesandroid
 
-import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class ListaActivity : AppCompatActivity() {
 
@@ -19,109 +18,48 @@ class ListaActivity : AppCompatActivity() {
     private lateinit var tvUsuarioActual: TextView
     private lateinit var adapter: PalabraAdapter
 
-    private val palabras = mutableListOf(
-        PalabraIngles(
-            id = 1,
-            palabraEn = "Achievement",
-            traduccionEs = "Logro",
-            ejemploEn = "Finishing the project on time was a great achievement.",
-            categoria = "Metas",
-            vecesPracticada = 2
-        ),
-        PalabraIngles(
-            id = 2,
-            palabraEn = "Challenge",
-            traduccionEs = "Desafío",
-            ejemploEn = "Learning a new programming language is a fun challenge.",
-            categoria = "Crecimiento",
-            vecesPracticada = 1
-        ),
-        PalabraIngles(
-            id = 3,
-            palabraEn = "Reliable",
-            traduccionEs = "Confiable",
-            ejemploEn = "She is a very reliable teammate.",
-            categoria = "Trabajo",
-            vecesPracticada = 0
-        ),
-        PalabraIngles(
-            id = 4,
-            palabraEn = "Schedule",
-            traduccionEs = "Horario / Agenda",
-            ejemploEn = "My study schedule is organized every Sunday.",
-            categoria = "Organización",
-            vecesPracticada = 3
-        ),
-        PalabraIngles(
-            id = 5,
-            palabraEn = "Feedback",
-            traduccionEs = "Retroalimentación",
-            ejemploEn = "Constructive feedback helps us improve our app.",
-            categoria = "Estudio",
-            vecesPracticada = 1
-        ),
-        PalabraIngles(
-            id = 6,
-            palabraEn = "Journey",
-            traduccionEs = "Trayecto / Viaje",
-            ejemploEn = "Every learning journey starts with a single step.",
-            categoria = "Viajes",
-            vecesPracticada = 4
-        )
-    )
+    private val db = FirebaseFirestore.getInstance()
 
-    private val agregarPalabraLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            val data = result.data
-            val palabraEn = data?.getStringExtra("palabraEn").orEmpty()
-            val traduccionEs = data?.getStringExtra("traduccionEs").orEmpty()
-            val categoria = data?.getStringExtra("categoria").orEmpty()
-            val ejemploEn = data?.getStringExtra("ejemploEn").orEmpty()
-
-            if (palabraEn.isNotBlank() && traduccionEs.isNotBlank()) {
-                val nuevaPalabra = PalabraIngles(
-                    id = palabras.size + 1,
-                    palabraEn = palabraEn,
-                    traduccionEs = traduccionEs,
-                    ejemploEn = ejemploEn,
-                    categoria = categoria.ifBlank { "General" },
-                    vecesPracticada = 0
-                )
-                palabras.add(nuevaPalabra)
-                adapter.notifyItemInserted(palabras.size - 1)
-                rvPalabras.scrollToPosition(palabras.size - 1)
-                Toast.makeText(this, "Palabra '$palabraEn' agregada", Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
+    private val palabras = mutableListOf<PalabraIngles>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_lista)
 
         auth = FirebaseAuth.getInstance()
+
         tvUsuarioActual = findViewById(R.id.tvUsuarioActual)
         rvPalabras = findViewById(R.id.rvPalabras)
 
         val usuario = auth.currentUser
+
         if (usuario == null) {
             startActivity(Intent(this, MainActivity::class.java))
             finish()
             return
         }
 
-        tvUsuarioActual.text = "Usuario: ${usuario.email ?: "Sin correo"}"
+        tvUsuarioActual.text =
+            "Usuario: ${usuario.email ?: "Sin correo"}"
 
         adapter = PalabraAdapter(palabras) { palabraSeleccionada ->
-            val intent = Intent(this, DetalleActivity::class.java).apply {
+
+            val intent = Intent(
+                this,
+                DetalleActivity::class.java
+            ).apply {
+
+                putExtra("id", palabraSeleccionada.id)
                 putExtra("palabraEn", palabraSeleccionada.palabraEn)
                 putExtra("traduccionEs", palabraSeleccionada.traduccionEs)
                 putExtra("ejemploEn", palabraSeleccionada.ejemploEn)
                 putExtra("categoria", palabraSeleccionada.categoria)
-                putExtra("vecesPracticada", palabraSeleccionada.vecesPracticada)
+                putExtra(
+                    "vecesPracticada",
+                    palabraSeleccionada.vecesPracticada
+                )
             }
+
             startActivity(intent)
         }
 
@@ -129,8 +67,77 @@ class ListaActivity : AppCompatActivity() {
         rvPalabras.adapter = adapter
     }
 
+    override fun onResume() {
+        super.onResume()
+
+        if (::adapter.isInitialized) {
+            cargarPalabras()
+        }
+    }
+
+    private fun cargarPalabras() {
+
+        val uid = auth.currentUser?.uid ?: return
+
+        db.collection("usuarios")
+            .document(uid)
+            .collection("palabras")
+            .orderBy("palabraEn")
+            .get()
+            .addOnCompleteListener { tarea ->
+
+                if (isFinishing || isDestroyed ||
+                    auth.currentUser?.uid != uid
+                ) {
+                    return@addOnCompleteListener
+                }
+
+                if (tarea.isSuccessful) {
+
+                    palabras.clear()
+
+                    val documentos = tarea.result
+
+                    for (documento in documentos) {
+
+                        val palabra = PalabraIngles(
+                            id = documento.id,
+
+                            palabraEn =
+                                documento.getString("palabraEn") ?: "",
+
+                            traduccionEs =
+                                documento.getString("traduccionEs") ?: "",
+
+                            ejemploEn =
+                                documento.getString("ejemploEn") ?: "",
+
+                            categoria =
+                                documento.getString("categoria") ?: "General",
+
+                            vecesPracticada =
+                                (documento.getLong("vecesPracticada") ?: 0L)
+                                    .toInt()
+                        )
+
+                        palabras.add(palabra)
+                    }
+
+                    adapter.notifyDataSetChanged()
+
+                } else {
+
+                    Toast.makeText(
+                        this,
+                        "Error al cargar las palabras",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+    }
+
     fun irAAgregar(view: View) {
-        agregarPalabraLauncher.launch(Intent(this, AgregarActivity::class.java))
+        startActivity(Intent(this, AgregarActivity::class.java))
     }
 
     fun irAIa(view: View) {
@@ -138,8 +145,18 @@ class ListaActivity : AppCompatActivity() {
     }
 
     fun cerrarSesion(view: View) {
+
         auth.signOut()
-        Toast.makeText(this, "Sesión cerrada", Toast.LENGTH_SHORT).show()
+
+        palabras.clear()
+        adapter.notifyDataSetChanged()
+
+        Toast.makeText(
+            this,
+            "Sesión cerrada",
+            Toast.LENGTH_SHORT
+        ).show()
+
         startActivity(Intent(this, MainActivity::class.java))
         finish()
     }
