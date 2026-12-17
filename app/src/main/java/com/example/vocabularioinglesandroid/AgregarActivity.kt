@@ -1,7 +1,6 @@
 package com.example.vocabularioinglesandroid
 
 import android.app.Activity
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
@@ -10,6 +9,8 @@ import android.widget.EditText
 import android.widget.Spinner
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class AgregarActivity : AppCompatActivity() {
 
@@ -19,6 +20,9 @@ class AgregarActivity : AppCompatActivity() {
     private lateinit var etNuevaCategoria: EditText
     private lateinit var etEjemploEn: EditText
     private lateinit var spinnerAdapter: ArrayAdapter<String>
+
+    private val db = FirebaseFirestore.getInstance()
+    private val auth = FirebaseAuth.getInstance()
 
     private val opcionNuevaCategoria = "+ Nueva categoría..."
 
@@ -47,34 +51,42 @@ class AgregarActivity : AppCompatActivity() {
             android.R.layout.simple_spinner_dropdown_item,
             categorias
         )
+
         spCategoria.adapter = spinnerAdapter
 
-        spCategoria.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>?,
-                view: View?,
-                position: Int,
-                id: Long
-            ) {
-                val seleccionada = categorias[position]
-                if (seleccionada == opcionNuevaCategoria) {
-                    etNuevaCategoria.visibility = View.VISIBLE
-                    etNuevaCategoria.requestFocus()
-                } else {
-                    etNuevaCategoria.visibility = View.GONE
-                    etNuevaCategoria.text.clear()
-                    etNuevaCategoria.error = null
-                }
-            }
+        spCategoria.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
 
-            override fun onNothingSelected(parent: AdapterView<*>?) {}
-        }
+                override fun onItemSelected(
+                    parent: AdapterView<*>?,
+                    view: View?,
+                    position: Int,
+                    id: Long
+                ) {
+                    val seleccionada = categorias[position]
+
+                    if (seleccionada == opcionNuevaCategoria) {
+                        etNuevaCategoria.visibility = View.VISIBLE
+                        etNuevaCategoria.requestFocus()
+                    } else {
+                        etNuevaCategoria.visibility = View.GONE
+                        etNuevaCategoria.text.clear()
+                        etNuevaCategoria.error = null
+                    }
+                }
+
+                override fun onNothingSelected(
+                    parent: AdapterView<*>?
+                ) {}
+            }
     }
 
     fun guardarPalabra(view: View) {
+
         val palabra = etPalabraEn.text.toString().trim()
         val traduccion = etTraduccionEs.text.toString().trim()
-        val seleccionada = spCategoria.selectedItem?.toString() ?: "General"
+        val seleccionada =
+            spCategoria.selectedItem?.toString() ?: "General"
         val ejemplo = etEjemploEn.text.toString().trim()
 
         if (palabra.isEmpty()) {
@@ -89,14 +101,19 @@ class AgregarActivity : AppCompatActivity() {
             return
         }
 
-        val categoriaFinal = if (seleccionada == opcionNuevaCategoria) {
-            val nuevaCat = etNuevaCategoria.text.toString().trim()
+        val categoriaFinal = if (
+            seleccionada == opcionNuevaCategoria
+        ) {
+            val nuevaCat =
+                etNuevaCategoria.text.toString().trim()
+
             if (nuevaCat.isEmpty()) {
-                etNuevaCategoria.error = "Escribe el nombre de la nueva categoría"
+                etNuevaCategoria.error =
+                    "Escribe el nombre de la nueva categoría"
                 etNuevaCategoria.requestFocus()
                 return
             }
-            agregarCategoriaSiNoExiste(nuevaCat)
+
             nuevaCat
         } else {
             seleccionada
@@ -108,29 +125,55 @@ class AgregarActivity : AppCompatActivity() {
             return
         }
 
-        Toast.makeText(
-            this,
-            "Guardando '$palabra' en $categoriaFinal",
-            Toast.LENGTH_SHORT
-        ).show()
+        val uid = auth.currentUser?.uid
 
-        val resultIntent = Intent().apply {
-            putExtra("palabraEn", palabra)
-            putExtra("traduccionEs", traduccion)
-            putExtra("categoria", categoriaFinal)
-            putExtra("ejemploEn", ejemplo)
+        if (uid == null) {
+            Toast.makeText(
+                this,
+                "Debes iniciar sesión",
+                Toast.LENGTH_SHORT
+            ).show()
+            return
         }
-        setResult(Activity.RESULT_OK, resultIntent)
-        finish()
-    }
 
-    private fun agregarCategoriaSiNoExiste(nuevaCategoria: String) {
-        val existe = categorias.any { it.equals(nuevaCategoria, ignoreCase = true) }
-        if (!existe) {
-            val indiceAntesDeAgregar = (categorias.size - 1).coerceAtLeast(0)
-            categorias.add(indiceAntesDeAgregar, nuevaCategoria)
-            spinnerAdapter.notifyDataSetChanged()
-        }
+        val datos = hashMapOf(
+            "palabraEn" to palabra,
+            "traduccionEs" to traduccion,
+            "categoria" to categoriaFinal,
+            "ejemploEn" to ejemplo,
+            "vecesPracticada" to 0
+        )
+
+        view.isEnabled = false
+
+        db.collection("usuarios")
+            .document(uid)
+            .collection("palabras")
+            .add(datos)
+            .addOnCompleteListener { tarea ->
+
+                view.isEnabled = true
+
+                if (tarea.isSuccessful) {
+
+                    Toast.makeText(
+                        this,
+                        "Palabra guardada correctamente",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    setResult(Activity.RESULT_OK)
+                    finish()
+
+                } else {
+
+                    Toast.makeText(
+                        this,
+                        "Error al guardar la palabra",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
     }
 
     fun cancelarAgregar(view: View) {
