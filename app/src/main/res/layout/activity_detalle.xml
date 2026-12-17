@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F7FB"
@@ -23,7 +24,7 @@
                 android:id="@+id/tvDetallePalabra"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Achievement"
+                tools:text="Achievement"
                 android:textSize="28sp"
                 android:textStyle="bold"
                 android:textColor="#0F172A"
@@ -33,7 +34,7 @@
                 android:id="@+id/tvDetalleTraduccion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Traducción: Logro"
+                tools:text="Traducción: Logro"
                 android:textSize="18sp"
                 android:textColor="#2563EB"
                 android:textStyle="bold"
@@ -43,7 +44,7 @@
                 android:id="@+id/tvDetalleCategoria"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Categoría: Metas"
+                tools:text="Categoría: Metas"
                 android:textSize="15sp"
                 android:textColor="#334155"
                 android:layout_marginBottom="6dp" />
@@ -52,9 +53,10 @@
                 android:id="@+id/tvDetallePracticas"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Veces practicada: 2"
+                tools:text="Veces practicada: 2"
                 android:textSize="15sp"
                 android:textColor="#334155" />
+
         </LinearLayout>
 
         <LinearLayout
@@ -78,10 +80,24 @@
                 android:id="@+id/tvDetalleEjemplo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Finishing the project on time was a great achievement."
+                tools:text="Finishing the project on time was a great achievement."
                 android:textSize="16sp"
                 android:textColor="#0F172A" />
+
         </LinearLayout>
+
+        <Button
+            android:id="@+id/btnEliminarPalabra"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Eliminar palabra"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#DC2626"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp"
+            android:onClick="eliminarPalabra" />
 
         <Button
             android:id="@+id/btnVolverLista"
